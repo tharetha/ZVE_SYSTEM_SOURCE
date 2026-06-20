@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package zve;
+
+service AIService {
+    rpc VerifyFace (VerifyFaceRequest) returns (VerifyFaceResponse);
+}
+
+message VerifyFaceRequest {
+    bytes selfie_image = 1;
+    bytes nrc_photo = 2;
+    string citizen_id = 3;
+}
+
+message VerifyFaceResponse {
+    enum Status {
+        APPROVED = 0;
+        MANUAL_REVIEW = 1;
+        REJECTED = 2;
+    }
+    Status status = 1;
+    float confidence = 2;
+    float liveness_score = 3;
+    bool liveness_passed = 4;
+    string message = 5;
+}
